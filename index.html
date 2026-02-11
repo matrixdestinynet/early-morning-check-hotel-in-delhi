@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigating Delhi Airport at Night: A Practical Guide</title>
+    <style>
+        /* Base & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f9fc;
+            color: #333;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Header & Hero */
+        header {
+            background: linear-gradient(135deg, #0d4a8d 0%, #1a6bc4 100%);
+            color: white;
+            padding: 50px 40px 30px;
+            position: relative;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .header-highlight {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            margin-top: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Main Content */
+        main {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        @media (min-width: 900px) {
+            main {
+                grid-template-columns: 1fr 1fr;
+            }
+            .full-width {
+                grid-column: 1 / -1;
+            }
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #0d4a8d;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #eaeef5;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 70px;
+            height: 2px;
+            background-color: #ff7e30;
+        }
+
+        h3 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin: 25px 0 12px;
+        }
+
+        /* Cards & Info Boxes */
+        .info-card {
+            background: #f8fafd;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 4px solid #0d4a8d;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .warning-card {
+            border-left-color: #e74c3c;
+            background-color: #fff9f9;
+        }
+
+        .tip-card {
+            border-left-color: #27ae60;
+            background-color: #f8fff9;
+        }
+
+        .metro-card {
+            border-left-color: #9b59b6;
+            background: linear-gradient(to right, #faf6fc, #f8fafd);
+        }
+
+        /* Lists */
+        .feature-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .feature-list li {
+            padding: 12px 12px 12px 45px;
+            margin-bottom: 12px;
+            background-color: #f8fafd;
+            border-radius: 10px;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .feature-list li:hover {
+            transform: translateX(5px);
+            background-color: #f0f5ff;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #0d4a8d;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .warning-list li::before {
+            content: '!';
+            background-color: #e74c3c;
+        }
+
+        /* Step by Step */
+        .step-container {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed #e0e6f0;
+        }
+
+        .step-number {
+            background: #0d4a8d;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Typography & Links */
+        p {
+            margin-bottom: 18px;
+            color: #444;
+            font-size: 1.05rem;
+        }
+
+        .highlight {
+            background-color: #fff9e6;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .time-highlight {
+            background-color: #e8f4ff;
+            color: #0d4a8d;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        a {
+            color: #0d4a8d;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed #0d4a8d;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: #ff7e30;
+            border-bottom: 1px solid #ff7e30;
+        }
+
+        .hotel-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: none;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .hotel-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3);
+            color: white;
+            border-bottom: none;
+        }
+
+        /* Minimal Animation */
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.95; }
+        }
+
+        .animated-element {
+            animation: gentlePulse 3s infinite ease-in-out;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 40px;
+            background-color: #f1f5fb;
+            color: #666;
+            font-size: 0.95rem;
+            border-top: 1px solid #eaeef5;
+        }
+
+        .footer-note {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Icons & Visual Elements */
+        .icon {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .section-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #0d4a8d;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Navigating Delhi Airport (DEL) at Night</h1>
+                <p class="subtitle">A practical guide for passengers arriving on red-eye flights to transit, connectivity, and safety</p>
+                <div class="header-highlight animated-element">
+                    Updated for 2024 • Addresses core travel anxieties • Practical late-night solutions
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="full-width">
+                <div class="section">
+                    <h2>🛬 Late-Night Transit Options from Delhi Airport</h2>
+                    <p>Your first decision upon clearing customs and immigration is how to reach your final destination. Here's what operates during night hours (typically post-11:00 PM until early morning).</p>
+                    
+                    <div class="metro-card info-card">
+                        <h3>Airport Express Metro (Delhi Metro)</h3>
+                        <p>The <span class="highlight">fastest way to reach central Delhi</span> (New Delhi Railway Station) in approximately 20 minutes. However, it does <strong>not operate 24 hours</strong>.</p>
+                        <ul class="feature-list">
+                            <li><strong>Last Train from Airport:</strong> The final service from Terminal 3 typically departs around <span class="time-highlight">11:30 PM</span>.</li>
+                            <li><strong>First Train in Morning:</strong> Services resume around <span class="time-highlight">4:45 AM</span>.</li>
+                            <li><strong>Key Advice:</strong> If your flight lands after 11:00 PM, do not bank on the metro. Always check the official Delhi Metro website for the latest schedule.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🚖 Pre-Paid Taxis & Ride-Sharing</h2>
+                <p>This is the most reliable and recommended option for late-night arrivals. The official pre-paid taxi counters are located just outside the arrivals hall.</p>
+                
+                <div class="info-card">
+                    <h3>How It Works</h3>
+                    <div class="step-container">
+                        <div class="step-number">1</div>
+                        <div>
+                            <p><strong>Visit the Counter:</strong> Go to the Delhi Police-operated pre-paid taxi booth. Ignore touts who may approach you inside the terminal.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-container">
+                        <div class="step-number">2</div>
+                        <div>
+                            <p><strong>State Your Destination:</strong> Tell the operator your hotel or destination address. You'll receive a printed fare slip.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-container">
+                        <div class="step-number">3</div>
+                        <div>
+                            <p><strong>Meet Your Driver:</strong> Proceed to the assigned taxi bay number. Show the slip to the driver. <span class="highlight">Pay only the amount on the slip</span> at the end of your journey.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p><strong>Ride-Sharing Apps:</strong> Uber and Ola operate at DEL. The pick-up point is at the <span class="highlight">Multi-Level Car Parking (MLCP)</span> area, a short walk from arrivals. Connectivity can be spotty; ensure you have a data connection.</p>
+            </div>
+
+            <div class="section">
+                <h2>📱 Getting a Local SIM Card at Odd Hours</h2>
+                <p>Having internet connectivity upon arrival is crucial for navigation and communication.</p>
+                
+                <div class="warning-card info-card">
+                    <h3>24/7 SIM Availability</h3>
+                    <p>Small kiosks or stores inside the <span class="highlight">Terminal 3 arrivals area</span> (near baggage claim or exits) may remain open for late flights. However, availability is not guaranteed for all flights landing past midnight.</p>
+                    <p><strong>Alternative Solution:</strong> If SIM counters are closed, you can purchase an <span class="highlight">international eSIM</span> online before your flight or connect to the airport's free WiFi (requires Indian phone number for OTP). Consider asking your hotel if they can assist with SIM procurement upon arrival.</p>
+                </div>
+            </div>
+
+            <div class="full-width">
+                <div class="section">
+                    <h2>🔒 General Safety Tips for Late-Night Arrivals</h2>
+                    
+                    <ul class="feature-list warning-list">
+                        <li><strong>Use Official Services Only:</strong> Strictly use the official pre-paid taxi counter or app-based cabs. Politely decline offers from individuals inside the terminal.</li>
+                        <li><strong>Share Your Ride Details:</strong> Use WhatsApp or messaging to share your taxi number and driver details with a friend or family member.</li>
+                        <li><strong>Keep Essentials Handy:</strong> Have some Indian currency (₹2000-3000 in smaller notes), your hotel address (written down), and a charged power bank ready.</li>
+                        <li><strong>Stay in Lit Areas:</strong> While waiting, remain in well-lit, populated areas of the arrivals hall.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🏨 The Early Check-In Solution</h2>
+                <p>One of the biggest anxieties for red-eye flight arrivals is the standard hotel check-in time of 2:00 PM or later. You don't need to wait in the lobby for hours.</p>
+                
+                <p>Many hotels in Delhi specifically cater to transit passengers and offer <strong>guaranteed early morning check-in</strong> for an additional fee, sometimes as soon as 6:00 AM or even upon arrival.</p>
+                
+                <p>Booking a hotel with this explicit amenity is the single best way to ensure a smooth transition from your flight to proper rest.</p>
+                
+                <div class="tip-card info-card animated-element">
+                    <h3>Recommended Option</h3>
+                    <p>For a curated list of properties that guarantee early check-in, specifically designed for passengers on overnight flights, see this resource:</p>
+                    <a href="https://sssgrouphotels.in/early-morning-check-in-hotels-in-delhi/" class="hotel-link">Explore Early Morning Check-In Hotels in Delhi</a>
+                    <p style="margin-top: 15px; font-size: 0.95rem;">This takes the uncertainty out of your arrival planning.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-note">
+                <p><strong>Travel Confidently</strong> | Arriving at an unfamiliar airport late at night is a common travel hurdle. By planning your transit, preparing for SIM acquisition, and booking the right accommodation, you can transform a potentially stressful arrival into a seamless start to your Indian journey.</p>
+                <p style="margin-top: 20px;">© 2024 Delhi Airport Guide. Information is subject to change; verify operational details with official sources before travel.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
